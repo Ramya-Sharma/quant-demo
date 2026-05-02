@@ -1,6 +1,7 @@
 venv/
 __pycache__/
 *.pyc
-data/
-models/
 .env
+# Uncomment below if you move to cloud storage for models/data
+# data/
+# models/

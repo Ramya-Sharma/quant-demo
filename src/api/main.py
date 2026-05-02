@@ -15,9 +15,13 @@ app = FastAPI(title="Quantum AI Smart Grid API")
 # -----------------------------
 # Enable CORS (for frontend)
 # -----------------------------
+import os
+
+ALLOWED_ORIGINS = os.getenv("ALLOWED_ORIGINS", "*").split(",")
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],   # allow all (for local dev)
+    allow_origins=ALLOWED_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

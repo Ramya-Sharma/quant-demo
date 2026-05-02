@@ -127,21 +127,25 @@
 #             return {"error": str(e)}
 
 
+import os
 import pandas as pd
 import numpy as np
 import joblib
 import holidays
 import requests
 
+# Base directory = project root (two levels up from this file)
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 
 class Predictor:
 
     def __init__(self):
 
-        self.load_model = joblib.load("models/peak_load_model.pkl")
-        self.time_model = joblib.load("models/peak_time_model.pkl")
+        self.load_model = joblib.load(os.path.join(BASE_DIR, "models", "peak_load_model.pkl"))
+        self.time_model = joblib.load(os.path.join(BASE_DIR, "models", "peak_time_model.pkl"))
 
-        self.df = pd.read_excel("data/raw/preeeeeee.xlsx")
+        self.df = pd.read_excel(os.path.join(BASE_DIR, "data", "raw", "preeeeeee.xlsx"))
 
         self.df = self.df.rename(columns={"DATES": "DATE"})
         self.df["DATE"] = pd.to_datetime(self.df["DATE"], dayfirst=True)
