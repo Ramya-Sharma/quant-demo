@@ -2,6 +2,11 @@ venv/
 __pycache__/
 *.pyc
 .env
+# Large data files (>100 MB)
+data/synthetic/*.csv
+data/raw/*.csv
+models/*.pkl
+models/*.joblib
 # Uncomment below if you move to cloud storage for models/data
 # data/
 # models/
